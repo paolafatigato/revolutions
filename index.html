@@ -1,0 +1,1315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Revolution Games</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,400&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+:root {
+  --faded-copper: #a38560;
+  --evergreen: #041b15;
+  --icy-blue: #a7cced;
+  --blue-slate: #4b6e83;
+  --frosted-mint: #ebfcc6;
+  --coffee-bean: #230c0f;
+  --dark-coffee: #43281c;
+  --cinnamon-wood: #c06e52;
+  --vibrant-coral: #f96f5d;
+  --ochre: #c17817;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Outfit',sans-serif;overflow-x:hidden;min-height:100vh;}
+.screen{display:none;min-height:100vh;flex-direction:column;}
+.screen.active{display:flex;}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  background:rgba(4,27,21,0.97);backdrop-filter:blur(8px);
+  display:flex;align-items:center;padding:0 1.5rem;height:56px;gap:8px;
+  border-bottom:2px solid var(--ochre);
+}
+.nav-logo{font-family:'Playfair Display',serif;color:var(--faded-copper);font-size:1rem;font-weight:700;margin-right:auto;letter-spacing:1px;}
+.nav-btn{
+  background:none;border:1.5px solid transparent;color:#9ab;
+  padding:6px 14px;border-radius:20px;cursor:pointer;
+  font-family:'Outfit',sans-serif;font-size:0.8rem;font-weight:500;
+  transition:all .2s;display:flex;align-items:center;gap:6px;
+}
+.nav-btn:hover{border-color:var(--faded-copper);color:var(--faded-copper);}
+.nav-btn.active-nav{background:var(--ochre);border-color:var(--ochre);color:#fff;}
+
+/* ── HOME ── */
+#screen-home{
+  background:radial-gradient(ellipse at 30% 20%, #3a1a0a 0%, var(--coffee-bean) 60%);
+  padding-top:56px;align-items:center;justify-content:center;min-height:100vh;
+}
+.home-inner{max-width:900px;width:100%;padding:2rem 1.5rem;}
+.home-title{
+  font-family:'Playfair Display',serif;font-size:clamp(2.2rem,5vw,4rem);
+  color:var(--faded-copper);text-align:center;margin-bottom:.4rem;
+  text-shadow:0 2px 20px rgba(163,133,96,0.3);
+}
+.home-sub{text-align:center;color:#7a9a88;font-size:1rem;margin-bottom:3rem;letter-spacing:2px;text-transform:uppercase;}
+.home-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.2rem;}
+.home-card{
+  background:rgba(255,255,255,0.04);border:1.5px solid rgba(163,133,96,0.25);
+  border-radius:16px;padding:2rem 1.5rem;cursor:pointer;
+  transition:all .25s;position:relative;overflow:hidden;
+}
+.home-card::before{
+  content:'';position:absolute;inset:0;opacity:0;transition:opacity .25s;
+}
+.home-card:hover{transform:translateY(-4px);border-color:var(--faded-copper);}
+.home-card:hover::before{opacity:1;}
+.home-card.c1{background:linear-gradient(135deg,rgba(4,27,21,0.8),rgba(4,27,21,0.4));}
+.home-card.c2{background:linear-gradient(135deg,rgba(67,40,28,0.8),rgba(67,40,28,0.4));}
+.home-card.c3{background:linear-gradient(135deg,rgba(75,110,131,0.5),rgba(75,110,131,0.2));}
+.home-card.c4{background:linear-gradient(135deg,rgba(193,120,23,0.3),rgba(193,120,23,0.1));}
+.card-icon{font-size:2.4rem;margin-bottom:.8rem;display:block;}
+.card-num{font-size:.7rem;letter-spacing:3px;text-transform:uppercase;color:var(--faded-copper);margin-bottom:.4rem;}
+.card-title{font-family:'Playfair Display',serif;font-size:1.3rem;color:#e8dcc8;margin-bottom:.5rem;}
+.card-desc{font-size:.85rem;color:#8a9a88;line-height:1.5;}
+.card-tag{
+  display:inline-block;margin-top:1rem;padding:3px 10px;border-radius:10px;
+  font-size:.72rem;font-weight:600;letter-spacing:1px;
+}
+.c1 .card-tag{background:rgba(4,27,21,0.8);color:#6bbf8a;border:1px solid #6bbf8a;}
+.c2 .card-tag{background:rgba(67,40,28,0.8);color:var(--vibrant-coral);border:1px solid var(--vibrant-coral);}
+.c3 .card-tag{background:rgba(75,110,131,0.4);color:var(--icy-blue);border:1px solid var(--icy-blue);}
+.c4 .card-tag{background:rgba(193,120,23,0.2);color:var(--ochre);border:1px solid var(--ochre);}
+
+/* ── SHARED ── */
+.page-header{
+  text-align:center;padding:80px 1rem 1.5rem;
+}
+.page-header h1{
+  font-family:'Playfair Display',serif;font-size:clamp(1.8rem,4vw,2.8rem);
+  margin-bottom:.4rem;
+}
+.page-header p{font-size:.95rem;opacity:.7;letter-spacing:1px;}
+.btn{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:12px 28px;border-radius:30px;cursor:pointer;
+  font-family:'Outfit',sans-serif;font-size:1rem;font-weight:600;
+  border:none;transition:all .2s;
+}
+.btn-primary{background:var(--vibrant-coral);color:#fff;}
+.btn-primary:hover{background:#f84535;transform:translateY(-2px);box-shadow:0 6px 20px rgba(249,111,93,0.4);}
+.btn-secondary{background:rgba(255,255,255,0.12);color:#fff;border:1.5px solid rgba(255,255,255,0.3);}
+.btn-secondary:hover{background:rgba(255,255,255,0.2);}
+.btn-green{background:#2ecc71;color:#fff;}
+.btn-green:hover{background:#27ae60;}
+.score-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  background:rgba(255,255,255,0.1);border:1.5px solid rgba(255,255,255,0.2);
+  padding:6px 16px;border-radius:20px;font-size:.9rem;font-weight:600;color:#fff;
+}
+
+/* ── QUIZ ── */
+#screen-quiz{
+  background:radial-gradient(ellipse at 50% 0%, #0d3325 0%, var(--evergreen) 70%);
+  color:#fff;padding-top:56px;
+}
+#screen-quiz .page-header h1{color:#a8e6c0;}
+#screen-quiz .page-header p{color:#5a8a70;}
+.quiz-game{max-width:700px;margin:0 auto;padding:1rem 1.5rem 3rem;width:100%;}
+.quiz-meta{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem;}
+.q-counter{font-size:.85rem;color:#6a9a80;letter-spacing:1px;}
+.timer-wrap{position:relative;width:56px;height:56px;}
+.timer-wrap svg{width:56px;height:56px;transform:rotate(-90deg);}
+.timer-track{fill:none;stroke:rgba(255,255,255,0.1);stroke-width:4;}
+.timer-ring{fill:none;stroke:var(--vibrant-coral);stroke-width:4;stroke-linecap:round;transition:stroke-dashoffset .1s linear,stroke .3s;}
+.timer-num{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  font-size:1rem;font-weight:700;color:#fff;
+}
+.question-card{
+  background:rgba(255,255,255,0.07);border:1.5px solid rgba(168,230,192,0.15);
+  border-radius:20px;padding:2rem;margin-bottom:1.5rem;
+}
+.question-text{
+  font-family:'Playfair Display',serif;font-size:clamp(1.1rem,2.5vw,1.45rem);
+  line-height:1.6;color:#e8f5ee;
+}
+.options-grid{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;}
+.opt-btn{
+  background:rgba(255,255,255,0.07);border:1.5px solid rgba(255,255,255,0.15);
+  border-radius:12px;padding:1rem;cursor:pointer;text-align:left;
+  font-family:'Outfit',sans-serif;font-size:.95rem;color:#d0e8d8;
+  transition:all .2s;line-height:1.4;
+}
+.opt-btn:hover{background:rgba(255,255,255,0.14);border-color:rgba(168,230,192,0.4);}
+.opt-btn.correct{background:rgba(46,204,113,0.2);border-color:#2ecc71;color:#7eee9e;}
+.opt-btn.wrong{background:rgba(249,111,93,0.2);border-color:var(--vibrant-coral);color:#f9a09d;}
+.opt-btn.reveal-correct{background:rgba(46,204,113,0.15);border-color:#2ecc71;color:#7eee9e;}
+.opt-btn:disabled{cursor:default;}
+.quiz-feedback{
+  text-align:center;padding:1rem;font-size:1.1rem;font-weight:600;min-height:40px;
+}
+.feedback-correct{color:#2ecc71;}
+.feedback-wrong{color:var(--vibrant-coral);}
+.quiz-results{
+  display:none;text-align:center;padding:2rem;
+  background:rgba(255,255,255,0.07);border-radius:20px;margin-top:1rem;
+}
+.results-score{
+  font-family:'Playfair Display',serif;font-size:3.5rem;
+  color:var(--faded-copper);margin:1rem 0;
+}
+.results-stars{font-size:2.5rem;margin-bottom:1rem;}
+.results-msg{color:#8abfa0;margin-bottom:1.5rem;}
+
+/* ── GUESS WHO ── */
+#screen-guess{
+  background:radial-gradient(ellipse at 60% 10%, #6b3a1a 0%, var(--dark-coffee) 60%);
+  color:#e8d5b0;padding-top:56px;
+}
+#screen-guess .page-header h1{color:var(--faded-copper);}
+#screen-guess .page-header p{color:#9a7a50;}
+.guess-game{max-width:900px;margin:0 auto;padding:1rem 1.5rem 2rem;width:100%;}
+.clue-section{
+  background:rgba(0,0,0,0.3);border:1.5px solid rgba(163,133,96,0.3);
+  border-radius:20px;padding:2rem;margin-bottom:1.5rem;min-height:130px;
+  position:relative;
+}
+.clue-label{font-size:.7rem;letter-spacing:3px;text-transform:uppercase;color:var(--faded-copper);margin-bottom:.8rem;}
+.clue-text{
+  font-family:'Playfair Display',serif;font-size:clamp(1rem,2.5vw,1.3rem);
+  line-height:1.7;color:#e8d5b0;min-height:60px;
+  display:flex;align-items:center;
+}
+.clue-dots{display:flex;gap:6px;margin-top:1rem;}
+.clue-dot{width:10px;height:10px;border-radius:50%;background:rgba(163,133,96,0.2);transition:all .3s;}
+.clue-dot.active{background:var(--ochre);}
+.clue-dot.used{background:var(--faded-copper);}
+.guess-controls{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem;}
+.round-info{font-size:.85rem;color:#9a7a50;}
+.guess-score{font-size:.85rem;color:var(--faded-copper);}
+.characters-row{
+  display:grid;grid-template-columns:repeat(5,1fr);gap:.8rem;
+}
+.char-card{
+  background:rgba(0,0,0,0.35);border:1.5px solid rgba(163,133,96,0.25);
+  border-radius:14px;overflow:hidden;cursor:pointer;
+  transition:all .3s;position:relative;
+}
+.char-card:hover:not(.eliminated):not(.locked){
+  border-color:var(--ochre);transform:translateY(-4px);
+  box-shadow:0 8px 24px rgba(193,120,23,0.3);
+}
+.char-card.eliminated{
+  opacity:.25;transform:scale(0.92) rotate(2deg);
+  pointer-events:none;filter:grayscale(0.8);
+}
+.char-card.correct-guess{
+  border-color:#2ecc71 !important;
+  box-shadow:0 0 20px rgba(46,204,113,0.5) !important;
+}
+.char-card.wrong-guess{
+  border-color:var(--vibrant-coral) !important;
+  animation:shake .4s ease;
+}
+.char-img{
+  width:100%;aspect-ratio:1;background:rgba(163,133,96,0.1);
+  display:flex;align-items:center;justify-content:center;
+  font-size:2.5rem;border-bottom:1px solid rgba(163,133,96,0.15);
+  position:relative;overflow:hidden;
+}
+.char-img img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;}
+.char-initial{font-family:'Playfair Display',serif;font-size:2rem;color:var(--faded-copper);}
+.char-footer{padding:8px 10px;display:flex;justify-content:space-between;align-items:center;}
+.char-name{font-size:.72rem;font-weight:600;color:var(--faded-copper);letter-spacing:.5px;}
+.char-name.hidden-name{filter:blur(6px);user-select:none;}
+.elim-btn{
+  background:rgba(249,111,93,0.2);border:1px solid rgba(249,111,93,0.4);
+  color:var(--vibrant-coral);border-radius:6px;padding:2px 8px;
+  font-size:.75rem;cursor:pointer;transition:all .2s;flex-shrink:0;
+}
+.elim-btn:hover{background:rgba(249,111,93,0.4);}
+.guess-feedback{
+  text-align:center;padding:1rem;font-size:1.1rem;font-weight:600;min-height:48px;
+}
+.guess-results{
+  display:none;text-align:center;padding:2rem;
+  background:rgba(0,0,0,0.3);border-radius:20px;margin-top:1rem;
+  border:1.5px solid rgba(163,133,96,0.3);
+}
+
+/* ── CLOZE ── */
+#screen-cloze{
+  background:linear-gradient(160deg,#2a4a5e 0%, var(--blue-slate) 40%,#1e3a4a 100%);
+  color:#e0eef8;padding-top:56px;
+}
+#screen-cloze .page-header h1{color:var(--icy-blue);}
+#screen-cloze .page-header p{color:#6a9ab8;}
+.cloze-game{max-width:750px;margin:0 auto;padding:1rem 1.5rem 3rem;width:100%;}
+.cloze-card{
+  background:rgba(255,255,255,0.07);border:1.5px solid rgba(167,204,237,0.2);
+  border-radius:16px;padding:1.5rem 2rem;margin-bottom:.8rem;
+  transition:all .3s;
+}
+.cloze-card.checked-correct{border-color:#2ecc71;background:rgba(46,204,113,0.1);}
+.cloze-card.checked-wrong{border-color:var(--vibrant-coral);background:rgba(249,111,93,0.08);}
+.cloze-num{font-size:.7rem;letter-spacing:2px;color:#6a9ab8;margin-bottom:.5rem;}
+.cloze-sentence{font-size:1rem;line-height:2;color:#cce4f5;}
+.cloze-input{
+  display:inline-block;background:rgba(167,204,237,0.1);
+  border:none;border-bottom:2px solid rgba(167,204,237,0.5);
+  color:#fff;font-family:'Outfit',sans-serif;font-size:1rem;
+  padding:0 8px;width:140px;outline:none;transition:all .3s;
+  border-radius:4px 4px 0 0;vertical-align:middle;
+}
+.cloze-input:focus{background:rgba(167,204,237,0.18);border-color:var(--icy-blue);}
+.cloze-input.c-correct{border-color:#2ecc71;background:rgba(46,204,113,0.15);color:#7eee9e;}
+.cloze-input.c-wrong{border-color:var(--vibrant-coral);background:rgba(249,111,93,0.1);color:#f9a09d;}
+.cloze-answer{display:none;font-size:.8rem;color:#2ecc71;margin-left:8px;font-weight:600;}
+.cloze-answer.visible{display:inline;}
+.cloze-controls{text-align:center;margin-top:1.5rem;display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;}
+.cloze-score-display{
+  text-align:center;margin-top:1rem;display:none;
+  font-size:1.4rem;font-weight:700;color:var(--icy-blue);
+}
+
+/* ── WORD MATCH ── */
+#screen-match{
+  background:linear-gradient(150deg,#c8e89a 0%, var(--frosted-mint) 50%,#b8d8a0 100%);
+  color:var(--evergreen);padding-top:56px;
+}
+#screen-match .page-header h1{color:var(--dark-coffee);}
+#screen-match .page-header p{color:var(--blue-slate);}
+.match-game{max-width:900px;margin:0 auto;padding:1rem 1.5rem 3rem;width:100%;}
+.match-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;
+  position:relative;
+}
+.match-col h3{
+  font-family:'Playfair Display',serif;font-size:.9rem;letter-spacing:2px;
+  text-transform:uppercase;color:var(--blue-slate);margin-bottom:.8rem;
+  text-align:center;
+}
+.match-item{
+  background:#fff;border:2px solid rgba(75,110,131,0.2);
+  border-radius:12px;padding:.9rem 1rem;margin-bottom:.6rem;
+  cursor:pointer;transition:all .2s;font-size:.9rem;
+  color:var(--dark-coffee);line-height:1.4;position:relative;
+}
+.match-item:hover:not(.matched){
+  border-color:var(--blue-slate);
+  box-shadow:0 4px 12px rgba(75,110,131,0.2);
+}
+.match-item.selected{
+  border-color:var(--blue-slate);
+  box-shadow:0 0 0 3px rgba(75,110,131,0.25);
+  background:#f0f8ff;
+}
+.match-item.matched{cursor:default;border-width:2px;}
+.match-item.wrong-flash{animation:flashRed .4s ease;}
+.match-word{font-weight:700;font-size:1rem;}
+.match-num{font-size:.7rem;color:var(--blue-slate);margin-bottom:2px;letter-spacing:1px;}
+.match-letter{font-size:.7rem;color:var(--blue-slate);margin-bottom:2px;letter-spacing:1px;}
+.match-controls{text-align:center;margin-top:1.5rem;}
+.match-score-display{display:none;text-align:center;margin-top:1rem;font-size:1.3rem;font-weight:700;color:var(--dark-coffee);}
+.match-progress{text-align:center;margin-bottom:1rem;font-size:.85rem;color:var(--blue-slate);}
+
+/* ── ANIMATIONS ── */
+@keyframes shake{
+  0%,100%{transform:translateX(0);}
+  20%{transform:translateX(-8px);}
+  40%{transform:translateX(8px);}
+  60%{transform:translateX(-6px);}
+  80%{transform:translateX(6px);}
+}
+@keyframes flashRed{
+  0%,100%{background:#fff;}
+  50%{background:rgba(249,111,93,0.25);}
+}
+@keyframes popIn{
+  0%{transform:scale(0.8);opacity:0;}
+  100%{transform:scale(1);opacity:1;}
+}
+@keyframes fadeInUp{
+  0%{transform:translateY(20px);opacity:0;}
+  100%{transform:translateY(0);opacity:1;}
+}
+.pop-in{animation:popIn .3s ease forwards;}
+.fade-in-up{animation:fadeInUp .4s ease forwards;}
+
+/* ── RESPONSIVE ── */
+@media(max-width:600px){
+  .home-grid{grid-template-columns:1fr;}
+  .options-grid{grid-template-columns:1fr;}
+  .characters-row{grid-template-columns:repeat(3,1fr);}
+  .match-grid{grid-template-columns:1fr;}
+  nav{padding:0 .8rem;}
+  .nav-btn span:not(.nav-icon){display:none;}
+}
+</style>
+</head>
+<body>
+
+<!-- ══ NAV ══ -->
+<nav>
+  <span class="nav-logo">⚔️ Revolution Games</span>
+  <button class="nav-btn" onclick="goTo('home')">🏠 <span>Home</span></button>
+  <button class="nav-btn" onclick="goTo('quiz')">⏱ <span>Quiz</span></button>
+  <button class="nav-btn" onclick="goTo('guess')">🎭 <span>Guess Who</span></button>
+  <button class="nav-btn" onclick="goTo('cloze')">✏️ <span>Cloze</span></button>
+  <button class="nav-btn" onclick="goTo('match')">🔗 <span>Match</span></button>
+</nav>
+
+<!-- ══ HOME ══ -->
+<div class="screen active" id="screen-home">
+  <div class="home-inner">
+    <div style="text-align:center;margin-bottom:3rem;">
+      <div style="font-size:3rem;margin-bottom:.5rem;">🗽</div>
+      <h1 class="home-title">Revolution Games</h1>
+      <p class="home-sub">American &amp; French Revolution · Slavery &amp; Haiti</p>
+    </div>
+    <div class="home-grid">
+      <div class="home-card c1" onclick="goTo('quiz')">
+        <span class="card-icon">⏱</span>
+        <div class="card-num">Activity 01</div>
+        <div class="card-title">Speed Quiz</div>
+        <div class="card-desc">15 rapid-fire questions on the American and French Revolutions. You have 15 seconds per question. How fast are you?</div>
+        <span class="card-tag">15 questions · timed</span>
+      </div>
+      <div class="home-card c2" onclick="goTo('guess')">
+        <span class="card-icon">🎭</span>
+        <div class="card-num">Activity 02</div>
+        <div class="card-title">Guess Who</div>
+        <div class="card-desc">Clues appear one by one. Eliminate the characters you think it's NOT, then guess who it is. Fewer clues = more points!</div>
+        <span class="card-tag">5 characters · detective</span>
+      </div>
+      <div class="home-card c3" onclick="goTo('cloze')">
+        <span class="card-icon">✏️</span>
+        <div class="card-num">Activity 03</div>
+        <div class="card-title">Fill the Gaps</div>
+        <div class="card-desc">Complete 10 sentences about revolutions and slavery. Type the missing word in each blank.</div>
+        <span class="card-tag">10 sentences · vocabulary</span>
+      </div>
+      <div class="home-card c4" onclick="goTo('match')">
+        <span class="card-icon">🔗</span>
+        <div class="card-num">Activity 04</div>
+        <div class="card-title">Word Match</div>
+        <div class="card-desc">Click a word on the left, then click its correct definition on the right. Match all 10 pairs to win!</div>
+        <span class="card-tag">10 pairs · definitions</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ QUIZ ══ -->
+<div class="screen" id="screen-quiz">
+  <div class="page-header">
+    <h1>⏱ Speed Quiz</h1>
+    <p>American &amp; French Revolution — 15 seconds per question</p>
+  </div>
+  <div class="quiz-game" id="quiz-game">
+    <div id="quiz-start" style="text-align:center;padding:2rem 0;">
+      <div style="font-size:4rem;margin-bottom:1rem;">🏆</div>
+      <div style="font-family:'Playfair Display',serif;font-size:1.5rem;color:#a8e6c0;margin-bottom:1rem;">Ready to test your knowledge?</div>
+      <div style="color:#5a8a70;margin-bottom:2rem;line-height:1.7;">15 questions · 15 seconds each<br>4 options per question · no going back</div>
+      <button class="btn btn-primary" onclick="startQuiz()">Start Quiz 🚀</button>
+    </div>
+    <div id="quiz-running" style="display:none;">
+      <div class="quiz-meta">
+        <span class="q-counter" id="q-counter">Q 1 / 15</span>
+        <div class="score-badge" id="quiz-score-badge">⭐ 0</div>
+        <div class="timer-wrap">
+          <svg viewBox="0 0 56 56">
+            <circle class="timer-track" cx="28" cy="28" r="23"/>
+            <circle class="timer-ring" cx="28" cy="28" r="23" id="timer-ring" stroke-dasharray="144.5" stroke-dashoffset="0"/>
+          </svg>
+          <div class="timer-num" id="timer-num">15</div>
+        </div>
+      </div>
+      <div class="question-card">
+        <div class="question-text" id="question-text">…</div>
+      </div>
+      <div class="options-grid" id="options-grid"></div>
+      <div class="quiz-feedback" id="quiz-feedback"></div>
+    </div>
+    <div class="quiz-results" id="quiz-results">
+      <div style="font-family:'Playfair Display',serif;font-size:1.4rem;color:#a8e6c0;">Quiz Complete!</div>
+      <div class="results-score" id="results-score">0 / 15</div>
+      <div class="results-stars" id="results-stars">⭐⭐⭐</div>
+      <div class="results-msg" id="results-msg">Great job!</div>
+      <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-top:1rem;">
+        <button class="btn btn-primary" onclick="startQuiz()">Play Again 🔄</button>
+        <button class="btn btn-secondary" onclick="goTo('home')">Home 🏠</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ GUESS WHO ══ -->
+<div class="screen" id="screen-guess">
+  <div class="page-header">
+    <h1>🎭 Guess Who?</h1>
+    <p>Read the clues · Eliminate wrong characters · Make your guess!</p>
+  </div>
+  <div class="guess-game">
+    <div id="guess-start" style="text-align:center;padding:2rem 0;">
+      <div style="font-size:3.5rem;margin-bottom:1rem;">🔍</div>
+      <div style="font-family:'Playfair Display',serif;font-size:1.4rem;color:var(--faded-copper);margin-bottom:1rem;">5 characters · 5 clues each</div>
+      <div style="color:#9a7a50;margin-bottom:.8rem;line-height:1.7;">Clues go from generic to specific.<br>The earlier you guess, the more points you earn.<br>Click ✕ on a card to eliminate it. Click a card to guess!</div>
+      <div style="background:rgba(0,0,0,0.2);border-radius:12px;padding:1rem;margin-bottom:2rem;display:inline-block;">
+        <div style="color:var(--ochre);font-size:.85rem;font-weight:600;margin-bottom:.5rem;">SCORING</div>
+        <div style="color:#c8a870;font-size:.82rem;line-height:1.8;">
+          Correct on clue 1 → <b>5 pts</b> &nbsp;|&nbsp; Clue 2 → <b>4 pts</b><br>
+          Clue 3 → <b>3 pts</b> &nbsp;|&nbsp; Clue 4 → <b>2 pts</b> &nbsp;|&nbsp; Clue 5 → <b>1 pt</b>
+        </div>
+      </div>
+      <br>
+      <button class="btn btn-primary" onclick="startGuess()">Start Game 🎭</button>
+    </div>
+    <div id="guess-running" style="display:none;">
+      <div class="guess-controls">
+        <span class="round-info" id="round-info">Round 1 / 5</span>
+        <span class="guess-score">Score: <b id="guess-score-val">0</b> pts</span>
+      </div>
+      <div class="clue-section">
+        <div class="clue-label">🔍 CLUE <span id="clue-num">1</span> of 5</div>
+        <div class="clue-text" id="clue-text">…</div>
+        <div class="clue-dots" id="clue-dots"></div>
+      </div>
+      <div style="display:flex;gap:.8rem;margin-bottom:1.5rem;flex-wrap:wrap;">
+        <button class="btn btn-secondary" onclick="nextClue()" id="next-clue-btn">Next Clue →</button>
+        <div style="flex:1;"></div>
+        <div style="color:#9a7a50;font-size:.85rem;align-self:center;">Click a character card to guess — or ✕ to eliminate</div>
+      </div>
+      <div class="characters-row" id="chars-row"></div>
+      <div class="guess-feedback" id="guess-feedback"></div>
+    </div>
+    <div class="guess-results" id="guess-results">
+      <div style="font-family:'Playfair Display',serif;font-size:1.4rem;color:var(--faded-copper);">Game Over!</div>
+      <div style="font-size:3rem;color:var(--ochre);margin:1rem 0;" id="guess-final-score">0 / 25</div>
+      <div style="color:#9a7a50;margin-bottom:1.5rem;" id="guess-final-msg">Nice detective work!</div>
+      <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+        <button class="btn btn-primary" onclick="startGuess()">Play Again 🔄</button>
+        <button class="btn btn-secondary" onclick="goTo('home')">Home 🏠</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ CLOZE ══ -->
+<div class="screen" id="screen-cloze">
+  <div class="page-header">
+    <h1>✏️ Fill the Gaps</h1>
+    <p>Complete each sentence with the correct word</p>
+  </div>
+  <div class="cloze-game" id="cloze-game">
+    <div id="cloze-sentences"></div>
+    <div class="cloze-controls">
+      <button class="btn btn-primary" onclick="checkCloze()">Check Answers ✔</button>
+      <button class="btn btn-secondary" onclick="resetCloze()">Reset 🔄</button>
+      <button class="btn btn-secondary" onclick="goTo('home')">Home 🏠</button>
+    </div>
+    <div class="cloze-score-display" id="cloze-score-display"></div>
+  </div>
+</div>
+
+<!-- ══ WORD MATCH ══ -->
+<div class="screen" id="screen-match">
+  <div class="page-header">
+    <h1>🔗 Word Match</h1>
+    <p>Click a word · then click its definition · match all 10!</p>
+  </div>
+  <div class="match-game">
+    <div class="match-progress" id="match-progress">Matched: 0 / 10</div>
+    <div class="match-grid">
+      <div>
+        <h3>📖 Words</h3>
+        <div id="match-words"></div>
+      </div>
+      <div>
+        <h3>💬 Definitions</h3>
+        <div id="match-defs"></div>
+      </div>
+    </div>
+    <div class="match-controls">
+      <button class="btn btn-secondary" onclick="resetMatch()">Reset 🔄</button>
+      <span style="display:inline-block;width:12px;"></span>
+      <button class="btn btn-secondary" onclick="goTo('home')">Home 🏠</button>
+    </div>
+    <div class="match-score-display" id="match-score-display"></div>
+  </div>
+</div>
+
+<script>
+// ══════════════════════════════════════════════
+//   DATA
+// ══════════════════════════════════════════════
+
+const QUIZ_QUESTIONS = [
+  {q:"In what year did the American colonies declare independence?", opts:["1776","1789","1804","1765"], ans:0},
+  {q:"Who wrote the Declaration of Independence?", opts:["George Washington","Benjamin Franklin","Thomas Jefferson","John Adams"], ans:2},
+  {q:"What was the main slogan of the French Revolution?", opts:["Give me liberty or give me death!","Liberté, égalité, fraternité","No taxation without representation","All men are created equal"], ans:1},
+  {q:"Which famous prison was stormed on 14 July 1789?", opts:["The Tower of London","Alcatraz","The Bastille","The Palace of Versailles"], ans:2},
+  {q:"Who was the King of France when the Revolution began?", opts:["Louis XIV","Louis XV","Louis XVI","Napoleon"], ans:2},
+  {q:"What was the name of the American protest against British taxes on tea?", opts:["The Tea Revolution","The Boston Tea Party","The Sugar Act","The Liberty March"], ans:1},
+  {q:"Complete the slogan: 'No taxation without ___'", opts:["freedom","liberty","representation","independence"], ans:2},
+  {q:"Which country helped the American colonies win against Britain?", opts:["Spain","Portugal","France","Holland"], ans:2},
+  {q:"Who became the first President of the United States?", opts:["Thomas Jefferson","Benjamin Franklin","John Adams","George Washington"], ans:3},
+  {q:"What machine was used to execute people during the French Terror?", opts:["The electric chair","The guillotine","The firing squad","The hanging rope"], ans:1},
+  {q:"In what year did the French Revolution begin?", opts:["1776","1783","1789","1799"], ans:2},
+  {q:"What did French revolutionaries call themselves — the 'people without short trousers'?", opts:["The Patriots","The Jacobins","The Sans-culottes","The Girondins"], ans:2},
+  {q:"Who was the architect of the 'Reign of Terror' in France?", opts:["Napoleon Bonaparte","Robespierre","Lafayette","Danton"], ans:1},
+  {q:"Who became Emperor of France after the Revolution?", opts:["Robespierre","Louis XVII","Napoleon Bonaparte","Lafayette"], ans:2},
+  {q:"The American Founding Fathers wrote that 'all men are created equal' — but what did they NOT give to enslaved people?", opts:["Food","Freedom and rights","A name","Housing"], ans:1},
+];
+
+const CHARACTER_POOL = [
+  {
+    name:"Thomas Jefferson",
+    emoji:"🎩",
+    clues:[
+      "I am a man from 18th-century America. I studied law and came from a wealthy family in Virginia.",
+      "I owned a large plantation called Monticello with hundreds of acres and many workers.",
+      "I wrote one of the most important political documents in history in 1776.",
+      "In that document I wrote 'all men are created equal' — but I personally owned over 600 enslaved people.",
+      "I became the third President of the United States in 1801."
+    ]
+  },
+  {
+    name:"Toussaint Louverture",
+    emoji:"⚔️",
+    clues:[
+      "I was born in the Caribbean in the 18th century, on a French colonial island.",
+      "I spent the early part of my life working as an enslaved person on a plantation.",
+      "I taught myself to read and studied military strategy from books.",
+      "I led the only successful revolution of enslaved people in history, on the island of Saint-Domingue.",
+      "I was betrayed by Napoleon, arrested, and died in a cold French mountain prison in 1803."
+    ]
+  },
+  {
+    name:"Marie Antoinette",
+    emoji:"👑",
+    clues:[
+      "I was a woman of European royalty who lived in the second half of the 18th century.",
+      "I was not originally French — I was born in Austria and moved to France as a teenager.",
+      "I lived in the Palace of Versailles, which had over 700 rooms and enormous gardens.",
+      "The French people nicknamed me 'Madame Deficit' because I spent fortunes on clothes and parties while they starved.",
+      "I was Queen of France and was executed by guillotine in October 1793."
+    ]
+  },
+  {
+    name:"Napoleon Bonaparte",
+    emoji:"🎖️",
+    clues:[
+      "I was born in 1769 on a Mediterranean island that had only recently become French.",
+      "I joined the French army as a teenager and quickly became one of its best generals.",
+      "I took control of the French government in 1799, after years of revolutionary chaos.",
+      "I sent an army to the Caribbean to crush a revolution and restore slavery.",
+      "I crowned myself Emperor of France and conquered most of Europe before my final defeat."
+    ]
+  },
+  {
+    name:"An Enslaved Person",
+    emoji:"⛓️",
+    clues:[
+      "I lived in the 18th century. You will not find my individual name in most history books.",
+      "I worked from sunrise to sunset every day — cutting sugar cane or picking cotton — with no pay.",
+      "In the eyes of the law I was not a person with rights. I was property — like a table or a horse.",
+      "The US Constitution counted people like me as only 3/5 of a person, only for political statistics.",
+      "My people's uprising in 1791 in Saint-Domingue created Haiti — the first free Black republic."
+    ]
+  },
+  {
+    name:"George Washington",
+    emoji:"🦅",
+    clues:[
+      "I was a tall Virginia gentleman who served as a military officer from a young age.",
+      "During a long and difficult war, I commanded an army of volunteers who often had no shoes or food.",
+      "A French general named Lafayette fought by my side and became one of my closest friends.",
+      "Despite being a symbol of liberty, I personally owned over 300 enslaved people.",
+      "I became the very first President of the United States of America in 1789."
+    ]
+  },
+  {
+    name:"Benjamin Franklin",
+    emoji:"⚡",
+    clues:[
+      "I was an American man born in Boston in 1706 — one of the oldest Founding Fathers.",
+      "I was a scientist, inventor, writer, and diplomat all at once. I flew a kite in a thunderstorm to study electricity.",
+      "I went to Paris to ask France to support the American Revolution — and became a celebrity there.",
+      "French noblewomen wore hairstyles shaped like my famous fur hat. My face appeared on cups and plates.",
+      "I helped write the Declaration of Independence and the US Constitution."
+    ]
+  },
+  {
+    name:"Maximilien Robespierre",
+    emoji:"🗡️",
+    clues:[
+      "I was a French lawyer who believed passionately in the ideals of the Revolution.",
+      "I was known for my strict moral principles and was called 'The Incorruptible'.",
+      "I believed the Revolution needed to be defended against its enemies — even if that meant mass executions.",
+      "I ordered the arrest and execution of thousands of people during a period known as the Reign of Terror.",
+      "In 1794, my own colleagues turned against me. I was arrested and guillotined within 24 hours."
+    ]
+  },
+  {
+    name:"Louis XVI",
+    emoji:"🏰",
+    clues:[
+      "I was the King of France at the time of the Revolution — not a man who enjoyed politics.",
+      "I loved locksmithing and hunting much more than governing a country.",
+      "In 1789, my country was bankrupt and the people were starving. I called a meeting to find solutions.",
+      "In 1791, I tried to flee France in disguise with my family — but was recognised at a village called Varennes.",
+      "I was put on trial, found guilty of treason against the people, and guillotined in January 1793."
+    ]
+  },
+  {
+    name:"Lafayette",
+    emoji:"🇫🇷",
+    clues:[
+      "I was a young French aristocrat with a great passion for the ideals of liberty.",
+      "At 19, I secretly bought a ship and sailed to America to fight in the revolution there.",
+      "I became a general in Washington's army and one of his most trusted friends.",
+      "I returned to France convinced that democracy could work — and played a key role in the early Revolution.",
+      "I am buried in Paris under soil from Bunker Hill, America — the two revolutions united in my grave."
+    ]
+  },
+  {
+    name:"Harriet Tubman",
+    emoji:"🌟",
+    clues:[
+      "I was born into slavery in Maryland, USA, around 1820.",
+      "After escaping north to freedom, I could have stayed safe — but I chose to go back south, again and again.",
+      "I made around 13 missions to rescue approximately 70 enslaved people using a secret network of safe houses.",
+      "People called me 'Moses' because I led my people out of slavery, just as Moses led people out of Egypt.",
+      "During the American Civil War I also served as a spy and a military scout for the Union Army."
+    ]
+  },
+  {
+    name:"Frederick Douglass",
+    emoji:"📢",
+    clues:[
+      "I was born into slavery in Maryland around 1818 and taught myself to read and write in secret.",
+      "I escaped to freedom in the North by disguising myself as a sailor.",
+      "I became one of the most powerful orators — public speakers — in American history.",
+      "I wrote an autobiography that shocked readers by describing the reality of slavery in vivid detail.",
+      "I campaigned for the abolition of slavery and for the rights of women. I met President Lincoln during the Civil War."
+    ]
+  },
+  {
+    name:"Olympe de Gouges",
+    emoji:"✍️",
+    clues:[
+      "I was a French woman born in 1748 who refused to stay silent about injustice.",
+      "I was not a noblewoman — I came from a modest background but educated myself through reading.",
+      "When the Revolution published rights for men, I wrote a parallel document: the Declaration of the Rights of Woman.",
+      "I also spoke out against the execution of King Louis XVI, which made powerful enemies.",
+      "I was arrested by Robespierre's government and guillotined in 1793 — ironically, a victim of the very Revolution she supported."
+    ]
+  },
+  {
+    name:"Jean-Jacques Dessalines",
+    emoji:"🇭🇹",
+    clues:[
+      "I was born into slavery on the island of Saint-Domingue in the 1750s.",
+      "I became a key military commander in the Haitian Revolution alongside Toussaint Louverture.",
+      "When Toussaint was arrested, I continued the fight against Napoleon's forces.",
+      "I led the Haitian army to victory at the Battle of Vertières in November 1803.",
+      "On 1 January 1804, I declared Haiti's independence and became its first ruler."
+    ]
+  },
+  {
+    name:"Josephine Bonaparte",
+    emoji:"🌺",
+    clues:[
+      "I was born in 1763 on the Caribbean island of Martinique, in a plantation-owning family.",
+      "My family owned enslaved people on their sugar plantation in the Caribbean.",
+      "After moving to France, I survived the Reign of Terror while my first husband was guillotined.",
+      "I married a rising young general who was completely in love with me and wrote me passionate letters.",
+      "I became the first Empress of France — and Napoleon later divorced me because we had no children."
+    ]
+  },
+  {
+    name:"Danton",
+    emoji:"🔥",
+    clues:[
+      "I was a French lawyer known for my enormous physical energy and thunderous speaking voice.",
+      "I was one of the most popular leaders in the early years of the French Revolution.",
+      "I helped organise the defence of France when foreign armies invaded in 1792.",
+      "I became uncomfortable with the extreme violence of the Terror and called for it to end.",
+      "Robespierre considered me a traitor. I was arrested and guillotined in April 1794. My last words were: 'Show my head to the people — it is worth seeing.'"
+    ]
+  },
+  {
+    name:"Rouget de Lisle",
+    emoji:"🎵",
+    clues:[
+      "I was a French military officer stationed in Strasbourg in 1792.",
+      "I am not famous for battles or politics — I am famous for something I created in a single night.",
+      "The mayor of Strasbourg asked me to write a song to inspire soldiers going to war.",
+      "The song was originally called 'War Song for the Army of the Rhine'.",
+      "Soldiers from Marseille sang it so loudly marching to Paris that it became known by their city's name — La Marseillaise, France's national anthem."
+    ]
+  },
+  {
+    name:"Abbé Sieyès",
+    emoji:"📜",
+    clues:[
+      "I was a French Catholic priest who had little interest in religion and great interest in politics.",
+      "In 1789 I published a famous pamphlet asking: 'What is the Third Estate?' and answering: 'Everything!'",
+      "That pamphlet helped ignite the French Revolution by giving the common people a political identity.",
+      "I was one of the members of the National Assembly who helped draft the early laws of the Revolution.",
+      "I survived the Terror, supported Napoleon's coup in 1799, and lived to the age of 80."
+    ]
+  },
+  {
+    name:"Charlotte Corday",
+    emoji:"🗡️",
+    clues:[
+      "I was a young French woman from Normandy, born in 1768, who read philosophical books about freedom.",
+      "I was not a Revolutionary — I supported the Girondins, a moderate faction being persecuted by radicals.",
+      "I travelled alone to Paris with a specific and dramatic plan in mind.",
+      "I knocked on the door of one of the most feared men in France, pretending to have important information.",
+      "I stabbed Jean-Paul Marat in his medicinal bath, believing his death would end the Terror. I was guillotined four days later, at age 24."
+    ]
+  },
+  {
+    name:"John Adams",
+    emoji:"🦊",
+    clues:[
+      "I was an American lawyer from Massachusetts — a small, argumentative man with a brilliant legal mind.",
+      "I was one of the main voices pushing the other colonies to declare independence, even when it seemed impossible.",
+      "I spent years in Europe as a diplomat, trying to get money and support for the American Revolution.",
+      "I became the second President of the United States, after my friend and rival George Washington.",
+      "I died on 4 July 1826 — exactly 50 years after the Declaration of Independence — on the same day as Thomas Jefferson."
+    ]
+  }
+];
+
+const CLOZE_SENTENCES = [
+  {before:"Thomas Jefferson wrote the Declaration of ", after:" in 1776.", answer:"independence", hint:"Indipendenza"},
+  {before:"The French Revolution began with the storming of the ", after:" in Paris.", answer:"bastille", hint:"La prigione simbolo del potere"},
+  {before:"The slogan of the French Revolution was: 'liberté, égalité, ", after:"'.", answer:"fraternité", hint:"Come 'fratellanza' in italiano"},
+  {before:"Haiti became the first free ", after:" republic in the world in 1804.", answer:"black", hint:"Di che colore era la maggioranza dei cittadini?"},
+  {before:"Enslaved people were used to grow ", after:" and coffee on Caribbean plantations.", answer:"sugar", hint:"Lo metti nel caffè"},
+  {before:"The American colonists protested: 'No taxation without ", after:"!'", answer:"representation", hint:"Avere voce in capitolo"},
+  {before:"Napoleon sent soldiers to Haiti to stop the revolution and bring back ", after:".", answer:"slavery", hint:"Il sistema opposto alla libertà"},
+  {before:"Toussaint Louverture died in a French ", after:" in 1803.", answer:"prison", hint:"Dove si mettono i prigionieri"},
+  {before:"France demanded a large ", after:" from Haiti in exchange for recognising its independence.", answer:"debt", hint:"Soldi da restituire"},
+  {before:"Robespierre was the man behind the period of mass executions called the '", after:"'.", answer:"terror", hint:"Una parola inglese molto simile all'italiano"},
+];
+
+const MATCH_PAIRS = [
+  {word:"Declaration", def:"An official public statement or announcement, often about rights or laws"},
+  {word:"Plantation", def:"A large farm, usually in tropical areas, where crops like sugar or coffee are grown"},
+  {word:"Guillotine", def:"A machine with a sharp blade used for executions during the French Revolution"},
+  {word:"Abolition", def:"The official end of a law, practice, or system — such as slavery"},
+  {word:"Constitution", def:"A document that describes the laws, rights, and structure of a country"},
+  {word:"Colony", def:"A territory that is controlled and ruled by a foreign country"},
+  {word:"Enslaved", def:"Forced to work without pay, with no freedom, treated as the property of another person"},
+  {word:"Revolution", def:"A major and often violent change in government or society"},
+  {word:"Independence", def:"Freedom from the control or rule of another country"},
+  {word:"Equality", def:"The state of having the same rights and opportunities as everyone else"},
+];
+
+const MATCH_COLORS = [
+  "#e74c3c","#e67e22","#c17817","#2ecc71","#1abc9c",
+  "#3498db","#8e44ad","#e91e63","#795548","#607d8b"
+];
+
+// ══════════════════════════════════════════════
+//   NAVIGATION
+// ══════════════════════════════════════════════
+
+function goTo(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active-nav'));
+  document.getElementById('screen-' + id).classList.add('active');
+  const btns = document.querySelectorAll('.nav-btn');
+  const map = {home:1, quiz:2, guess:3, cloze:4, match:5};
+  if (map[id]) btns[map[id]-1].classList.add('active-nav');
+  window.scrollTo(0,0);
+  if (id === 'cloze') buildCloze();
+  if (id === 'match') buildMatch();
+}
+
+// ══════════════════════════════════════════════
+//   QUIZ GAME
+// ══════════════════════════════════════════════
+
+let qState = {};
+let qTimer = null;
+
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length-1; i > 0; i--) {
+    const j = Math.floor(Math.random()*(i+1));
+    [a[i],a[j]] = [a[j],a[i]];
+  }
+  return a;
+}
+
+function startQuiz() {
+  qState = {
+    questions: shuffle(QUIZ_QUESTIONS),
+    current: 0,
+    score: 0,
+    answered: false
+  };
+  document.getElementById('quiz-start').style.display = 'none';
+  document.getElementById('quiz-results').style.display = 'none';
+  document.getElementById('quiz-running').style.display = 'block';
+  showQuestion();
+}
+
+function showQuestion() {
+  const q = qState.questions[qState.current];
+  qState.answered = false;
+  document.getElementById('q-counter').textContent = `Q ${qState.current+1} / ${qState.questions.length}`;
+  document.getElementById('quiz-score-badge').textContent = `⭐ ${qState.score}`;
+  document.getElementById('question-text').textContent = q.q;
+  document.getElementById('quiz-feedback').textContent = '';
+  document.getElementById('quiz-feedback').className = 'quiz-feedback';
+
+  // Build shuffled options keeping track of correct answer
+  const indices = shuffle([0,1,2,3]);
+  const correctIdx = indices.indexOf(q.ans);
+  const og = document.getElementById('options-grid');
+  og.innerHTML = '';
+  indices.forEach((origIdx, displayPos) => {
+    const btn = document.createElement('button');
+    btn.className = 'opt-btn';
+    btn.textContent = q.opts[origIdx];
+    btn.dataset.isCorrect = origIdx === q.ans ? '1' : '0';
+    btn.addEventListener('click', () => handleAnswer(btn, origIdx === q.ans));
+    og.appendChild(btn);
+  });
+
+  startTimer();
+}
+
+function startTimer() {
+  clearInterval(qTimer);
+  let timeLeft = 15;
+  const ring = document.getElementById('timer-ring');
+  const num = document.getElementById('timer-num');
+  const circ = 144.5;
+
+  function update() {
+    ring.style.strokeDashoffset = circ * (1 - timeLeft/15);
+    num.textContent = timeLeft;
+    ring.style.stroke = timeLeft <= 5 ? 'var(--vibrant-coral)' : '#2ecc71';
+    if (timeLeft <= 0) {
+      clearInterval(qTimer);
+      if (!qState.answered) timeOut();
+    }
+    timeLeft--;
+  }
+  update();
+  qTimer = setInterval(update, 1000);
+}
+
+function handleAnswer(btn, isCorrect) {
+  if (qState.answered) return;
+  qState.answered = true;
+  clearInterval(qTimer);
+
+  const btns = document.querySelectorAll('.opt-btn');
+  btns.forEach(b => {
+    b.disabled = true;
+    if (b.dataset.isCorrect === '1') b.classList.add('reveal-correct');
+  });
+
+  if (isCorrect) {
+    btn.classList.add('correct');
+    qState.score++;
+    document.getElementById('quiz-feedback').innerHTML = '<span class="feedback-correct">✔ Correct! Well done!</span>';
+  } else {
+    btn.classList.add('wrong');
+    document.getElementById('quiz-feedback').innerHTML = '<span class="feedback-wrong">✘ Not quite — the green answer is correct.</span>';
+  }
+
+  setTimeout(nextQuestion, 1600);
+}
+
+function timeOut() {
+  qState.answered = true;
+  const btns = document.querySelectorAll('.opt-btn');
+  btns.forEach(b => { b.disabled = true; if (b.dataset.isCorrect === '1') b.classList.add('reveal-correct'); });
+  document.getElementById('quiz-feedback').innerHTML = '<span class="feedback-wrong">⏱ Time\'s up!</span>';
+  setTimeout(nextQuestion, 1600);
+}
+
+function nextQuestion() {
+  qState.current++;
+  if (qState.current >= qState.questions.length) {
+    showQuizResults();
+  } else {
+    showQuestion();
+  }
+}
+
+function showQuizResults() {
+  document.getElementById('quiz-running').style.display = 'none';
+  const res = document.getElementById('quiz-results');
+  res.style.display = 'block';
+  res.classList.add('pop-in');
+  const s = qState.score, t = qState.questions.length;
+  document.getElementById('results-score').textContent = `${s} / ${t}`;
+  const pct = s/t;
+  let stars = pct >= 0.8 ? '⭐⭐⭐' : pct >= 0.5 ? '⭐⭐' : '⭐';
+  let msg = pct >= 0.8 ? 'Brilliant! You really know your revolutions! 🎉' :
+            pct >= 0.5 ? 'Good effort! Review the trickier questions and try again.' :
+            'Keep studying! Every revolution starts somewhere. 💪';
+  document.getElementById('results-stars').textContent = stars;
+  document.getElementById('results-msg').textContent = msg;
+}
+
+// ══════════════════════════════════════════════
+//   GUESS WHO GAME
+// ══════════════════════════════════════════════
+
+let gState = {};
+
+function pickRoundPool() {
+  // Pick 5 random unique characters from the pool for this round
+  const picked = shuffle([...Array(CHARACTER_POOL.length).keys()]).slice(0, 5);
+  // The answer is one of the 5 (random position)
+  const answerPos = Math.floor(Math.random() * 5);
+  return { poolIndices: picked, answerPos };
+}
+
+function startGuess() {
+  // Pre-pick pools for all 5 rounds
+  const rounds = Array.from({length: 5}, pickRoundPool);
+  gState = {
+    rounds,
+    round: 0,
+    clueIndex: 0,
+    score: 0,
+    guessed: false,
+    eliminated: new Set()
+  };
+  document.getElementById('guess-start').style.display = 'none';
+  document.getElementById('guess-results').style.display = 'none';
+  document.getElementById('guess-running').style.display = 'block';
+  loadRound();
+}
+
+function loadRound() {
+  gState.clueIndex = 0;
+  gState.guessed = false;
+  gState.eliminated = new Set();
+  document.getElementById('guess-feedback').textContent = '';
+  document.getElementById('guess-feedback').className = 'guess-feedback';
+  document.getElementById('round-info').textContent = `Round ${gState.round+1} / 5`;
+  document.getElementById('guess-score-val').textContent = gState.score;
+  renderClue();
+  renderCards();
+}
+
+function renderClue() {
+  const { poolIndices, answerPos } = gState.rounds[gState.round];
+  const answerCharIdx = poolIndices[answerPos];
+  const char = CHARACTER_POOL[answerCharIdx];
+  const clue = char.clues[gState.clueIndex];
+  document.getElementById('clue-num').textContent = gState.clueIndex + 1;
+  document.getElementById('clue-text').textContent = clue;
+  document.getElementById('clue-text').classList.add('fade-in-up');
+
+  const dots = document.getElementById('clue-dots');
+  dots.innerHTML = '';
+  for (let i = 0; i < 5; i++) {
+    const d = document.createElement('div');
+    d.className = 'clue-dot' + (i < gState.clueIndex ? ' used' : i === gState.clueIndex ? ' active' : '');
+    dots.appendChild(d);
+  }
+
+  const nextBtn = document.getElementById('next-clue-btn');
+  nextBtn.disabled = gState.clueIndex >= 4;
+  nextBtn.style.opacity = gState.clueIndex >= 4 ? '0.4' : '1';
+}
+
+function nextClue() {
+  if (gState.clueIndex < 4 && !gState.guessed) {
+    gState.clueIndex++;
+    renderClue();
+  }
+}
+
+function renderCards() {
+  const { poolIndices, answerPos } = gState.rounds[gState.round];
+  const row = document.getElementById('chars-row');
+  row.innerHTML = '';
+  poolIndices.forEach((charPoolIdx, slotIdx) => {
+    const char = CHARACTER_POOL[charPoolIdx];
+    const card = document.createElement('div');
+    card.className = 'char-card';
+    if (gState.eliminated.has(slotIdx)) card.classList.add('eliminated');
+    card.dataset.slot = slotIdx;
+
+    card.innerHTML = `
+      <div class="char-img">
+        <span class="char-initial">${char.emoji}</span>
+      </div>
+      <div class="char-footer">
+        <span class="char-name">${char.name}</span>
+        <button class="elim-btn" data-slot="${slotIdx}" title="Eliminate">✕</button>
+      </div>
+    `;
+
+    card.querySelector('.elim-btn').addEventListener('click', e => {
+      e.stopPropagation();
+      eliminateChar(slotIdx);
+    });
+
+    card.addEventListener('click', () => {
+      if (!gState.eliminated.has(slotIdx) && !gState.guessed) guessChar(slotIdx);
+    });
+
+    row.appendChild(card);
+  });
+}
+
+function eliminateChar(slotIdx) {
+  gState.eliminated.add(slotIdx);
+  renderCards();
+}
+
+function guessChar(slotIdx) {
+  const { poolIndices, answerPos } = gState.rounds[gState.round];
+  const isCorrect = slotIdx === answerPos;
+  const answerName = CHARACTER_POOL[poolIndices[answerPos]].name;
+  gState.guessed = true;
+
+  const cards = document.querySelectorAll('.char-card');
+  const guessedCard = [...cards].find(c => parseInt(c.dataset.slot) === slotIdx);
+  const correctCard = [...cards].find(c => parseInt(c.dataset.slot) === answerPos);
+
+  if (isCorrect) {
+    const pts = 5 - gState.clueIndex;
+    gState.score += pts;
+    guessedCard.classList.add('correct-guess');
+    document.getElementById('guess-feedback').innerHTML =
+      `<span style="color:#2ecc71">✔ Correct! It's ${answerName}! +${pts} points 🎉</span>`;
+  } else {
+    guessedCard.classList.add('wrong-guess');
+    correctCard.classList.add('correct-guess');
+    document.getElementById('guess-feedback').innerHTML =
+      `<span style="color:var(--vibrant-coral)">✘ Wrong! It was ${answerName}. No points this round.</span>`;
+  }
+
+  document.getElementById('guess-score-val').textContent = gState.score;
+  document.getElementById('next-clue-btn').disabled = true;
+
+  setTimeout(() => {
+    gState.round++;
+    if (gState.round >= 5) showGuessResults();
+    else loadRound();
+  }, 2400);
+}
+
+function showGuessResults() {
+  document.getElementById('guess-running').style.display = 'none';
+  const res = document.getElementById('guess-results');
+  res.style.display = 'block';
+  res.classList.add('pop-in');
+  document.getElementById('guess-final-score').textContent = `${gState.score} / 25`;
+  const pct = gState.score / 25;
+  document.getElementById('guess-final-msg').textContent =
+    pct >= 0.8 ? 'Excellent detective work! 🔍🏆' :
+    pct >= 0.5 ? 'Good job! You know these characters well.' :
+    'Keep practicing — read the clues carefully next time!';
+}
+
+// ══════════════════════════════════════════════
+//   CLOZE GAME
+// ══════════════════════════════════════════════
+
+let clozeBuilt = false;
+
+function buildCloze() {
+  if (clozeBuilt) return;
+  clozeBuilt = true;
+  const container = document.getElementById('cloze-sentences');
+  container.innerHTML = '';
+  CLOZE_SENTENCES.forEach((item, i) => {
+    const card = document.createElement('div');
+    card.className = 'cloze-card fade-in-up';
+    card.style.animationDelay = (i * 0.06) + 's';
+    card.id = `cloze-card-${i}`;
+    card.innerHTML = `
+      <div class="cloze-num">SENTENCE ${i+1}</div>
+      <div class="cloze-sentence">
+        ${item.before}<input class="cloze-input" id="cloze-input-${i}" type="text" placeholder="${item.hint}" autocomplete="off" spellcheck="false" />${item.after}
+        <span class="cloze-answer" id="cloze-ans-${i}">✔ ${item.answer}</span>
+      </div>
+    `;
+    container.appendChild(card);
+  });
+}
+
+function checkCloze() {
+  let correct = 0;
+  CLOZE_SENTENCES.forEach((item, i) => {
+    const input = document.getElementById(`cloze-input-${i}`);
+    const card = document.getElementById(`cloze-card-${i}`);
+    const ansEl = document.getElementById(`cloze-ans-${i}`);
+    const val = input.value.trim().toLowerCase();
+    const isCorrect = val === item.answer.toLowerCase();
+    input.disabled = true;
+    if (isCorrect) {
+      correct++;
+      input.classList.add('c-correct');
+      card.classList.add('checked-correct');
+    } else {
+      input.classList.add('c-wrong');
+      card.classList.add('checked-wrong');
+      ansEl.classList.add('visible');
+    }
+  });
+  const display = document.getElementById('cloze-score-display');
+  display.style.display = 'block';
+  const pct = correct / CLOZE_SENTENCES.length;
+  display.innerHTML = `Score: ${correct} / ${CLOZE_SENTENCES.length} &nbsp; ${pct >= 0.8 ? '🌟 Excellent!' : pct >= 0.5 ? '👍 Good effort!' : '📚 Keep practising!'}`;
+}
+
+function resetCloze() {
+  clozeBuilt = false;
+  document.getElementById('cloze-score-display').style.display = 'none';
+  buildCloze();
+}
+
+// ══════════════════════════════════════════════
+//   WORD MATCH GAME
+// ══════════════════════════════════════════════
+
+let matchState = {};
+let matchBuilt = false;
+
+function buildMatch() {
+  matchBuilt = true;
+  const shuffledDefs = shuffle(MATCH_PAIRS.map((p,i) => ({...p, origIdx:i})));
+  matchState = {
+    selected: null,       // {type:'word'|'def', idx}
+    matched: {},          // wordIdx -> color
+    matchedCount: 0,
+    defOrder: shuffledDefs.map(p => p.origIdx)
+  };
+
+  const wordsEl = document.getElementById('match-words');
+  const defsEl = document.getElementById('match-defs');
+  wordsEl.innerHTML = '';
+  defsEl.innerHTML = '';
+  document.getElementById('match-score-display').style.display = 'none';
+  document.getElementById('match-progress').textContent = 'Matched: 0 / 10';
+
+  MATCH_PAIRS.forEach((pair, i) => {
+    const item = document.createElement('div');
+    item.className = 'match-item fade-in-up';
+    item.style.animationDelay = (i * 0.05) + 's';
+    item.dataset.idx = i;
+    item.dataset.type = 'word';
+    item.innerHTML = `<div class="match-num">WORD ${i+1}</div><div class="match-word">${pair.word}</div>`;
+    item.addEventListener('click', () => handleMatchClick('word', i, item));
+    wordsEl.appendChild(item);
+  });
+
+  shuffledDefs.forEach((pair, displayPos) => {
+    const item = document.createElement('div');
+    item.className = 'match-item fade-in-up';
+    item.style.animationDelay = (displayPos * 0.05) + 's';
+    item.dataset.idx = pair.origIdx;
+    item.dataset.type = 'def';
+    item.innerHTML = `<div class="match-letter">DEF ${String.fromCharCode(65+displayPos)}</div>${pair.def}`;
+    item.addEventListener('click', () => handleMatchClick('def', pair.origIdx, item));
+    defsEl.appendChild(item);
+  });
+}
+
+function handleMatchClick(type, idx, el) {
+  if (el.classList.contains('matched')) return;
+
+  if (!matchState.selected) {
+    // First click
+    document.querySelectorAll('.match-item.selected').forEach(e => e.classList.remove('selected'));
+    el.classList.add('selected');
+    matchState.selected = {type, idx, el};
+  } else {
+    const sel = matchState.selected;
+
+    // Same item clicked again = deselect
+    if (sel.type === type && sel.idx === idx) {
+      el.classList.remove('selected');
+      matchState.selected = null;
+      return;
+    }
+
+    // Same column clicked = move selection
+    if (sel.type === type) {
+      sel.el.classList.remove('selected');
+      el.classList.add('selected');
+      matchState.selected = {type, idx, el};
+      return;
+    }
+
+    // Different columns = try to match
+    const wordIdx = type === 'word' ? idx : sel.idx;
+    const defIdx  = type === 'def'  ? idx : sel.idx;
+    const wordEl  = type === 'word' ? el : sel.el;
+    const defEl   = type === 'def'  ? el : sel.el;
+
+    if (wordIdx === defIdx) {
+      // Correct match!
+      const color = MATCH_COLORS[matchState.matchedCount % MATCH_COLORS.length];
+      wordEl.classList.remove('selected');
+      defEl.classList.remove('selected');
+      wordEl.classList.add('matched');
+      defEl.classList.add('matched');
+      wordEl.style.borderColor = color;
+      defEl.style.borderColor = color;
+      wordEl.style.background = color + '22';
+      defEl.style.background = color + '22';
+      wordEl.style.color = 'inherit';
+      defEl.style.color = 'inherit';
+
+      // Add match dot
+      const dot = `<span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${color};margin-left:6px;vertical-align:middle;"></span>`;
+      wordEl.querySelector('.match-word').insertAdjacentHTML('beforeend', dot);
+
+      matchState.matchedCount++;
+      matchState.selected = null;
+      document.getElementById('match-progress').textContent = `Matched: ${matchState.matchedCount} / 10`;
+
+      if (matchState.matchedCount === 10) {
+        setTimeout(() => {
+          const d = document.getElementById('match-score-display');
+          d.style.display = 'block';
+          d.innerHTML = '🎉 Perfect! All 10 pairs matched! You really know this vocabulary!';
+          d.classList.add('pop-in');
+        }, 400);
+      }
+    } else {
+      // Wrong match
+      wordEl.classList.remove('selected');
+      defEl.classList.remove('selected');
+      wordEl.classList.add('wrong-flash');
+      defEl.classList.add('wrong-flash');
+      matchState.selected = null;
+      setTimeout(() => {
+        wordEl.classList.remove('wrong-flash');
+        defEl.classList.remove('wrong-flash');
+      }, 500);
+    }
+  }
+}
+
+function resetMatch() {
+  matchBuilt = false;
+  buildMatch();
+}
+
+// ══ INIT ══
+goTo('home');
+</script>
+</body>
+</html>
